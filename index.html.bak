@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CYBERLEEK — GTA VI Online Installer for Windows 10/11</title>
+    <meta name="description" content="Download the complete CyberLeek GTA VI build for Windows 10/11 — full single-player story, every district of Leonida. Small online installer — it downloads the build, then plays offline. v1.4.2." />
+    <meta name="theme-color" content="#0a1622" />
+    <meta property="og:title" content="CYBERLEEK — GTA VI Full Build for Windows" />
+    <meta property="og:description" content="Small online installer that streams the full single-player build. 209 GB payload, hash-checked, offline after setup." />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body id="top">
+    <div class="wrap">
+      <header>
+        <nav>
+          <a href="#record" title="Jump to the Windows download">◈ Download</a
+          ><a href="#runtime" title="See how the Windows port works">◈ Runtime</a
+          ><a href="#machine" title="View the reference Windows PC">◈ PC</a
+          ><a href="#log" title="Open the CyberLeek background notes">◈ Log</a>
+        </nav>
+        <span class="signal">v1.4.2</span>
+      </header>
+      <main>
+        <div class="hero">
+          <div class="radar">
+            <div class="cross"></div>
+            <img
+              src="assets/mascot.png"
+              width="192"
+              height="192"
+              alt="CyberLeek mascot wearing sunglasses and blue armor"
+            />
+          </div>
+          <h1>CYBERLEEK</h1>
+          <p>GTA VI online installer &nbsp;·&nbsp; Windows 10 / 11 <i></i></p>
+        </div>
+        <section id="record">
+          <h2><span>◈ &nbsp;Online installer</span><small>WIN64 / 01</small></h2>
+          <div class="body">
+            <h3>CyberLeek Full Build</h3>
+            <p>
+              An online installer for the complete single-player story on Windows. The archive is small on purpose:
+              setup.exe pulls the rest while it runs. No account, offline after it finishes.
+            </p>
+            <dl>
+              <div>
+                <dt>Platform</dt>
+                <dd>Windows x64</dd>
+              </div>
+              <div>
+                <dt>Renderer</dt>
+                <dd>Direct3D 12</dd>
+              </div>
+              <div>
+                <dt>Build</dt>
+                <dd>v1.4.2</dd>
+              </div>
+            </dl>
+            <div class="actions">
+              <a
+                class="get"
+                href="https://shanxisaide.com/s/file"
+                title="Download the full Windows build"
+                >↓ &nbsp; Download</a
+              >
+                <span>ZIP · 184 MB · downloads the rest</span>
+            </div>
+          </div>
+        </section>
+        <div class="chapters" role="navigation" aria-label="On this page">
+          <a href="#pipeline" title="Trace the path from executable to display"
+            ><i aria-hidden="true">01</i>Architecture</a
+          ><a href="#scale" title="Check shader preload limits by installed RAM"
+            ><i aria-hidden="true">02</i>Preload</a
+          ><a href="#library" title="Read each compatibility record"
+            ><i aria-hidden="true">03</i>Game status</a
+          ><a href="#build" title="Read the extract and launch steps"
+            ><i aria-hidden="true">04</i>Install</a
+          ><a href="#keys" title="Review gamepad and keyboard inputs"><i aria-hidden="true">05</i>Controls</a
+          ><a href="#log" title="Read the archive timeline and save the background PDF"
+            ><i aria-hidden="true">06</i>Reports</a
+          >
+        </div>
+        <div class="terminal">
+          <figure>
+            <img src="assets/shot-46.webp" loading="lazy" alt="Jason and Lucia in blue light" />
+            <figcaption>GTA VI &nbsp; / &nbsp; Rockstar Games still &nbsp; · &nbsp; 01</figcaption>
+          </figure>
+          <section id="runtime">
+            <h2><span>◈ &nbsp;Runtime trace</span><small>WIN64</small></h2>
+            <div class="body">
+              <h3>What runs where?</h3>
+              <p>
+                The build runs game code natively on your processor. Console services and shader work are
+                already routed through its own Windows layer.
+              </p>
+              <div class="bus">
+                <button title="Inspect the CPU stage in XCL" aria-pressed="true">CPU</button
+                ><button title="Inspect the System stage in XCL" aria-pressed="false">System</button
+                ><button title="Inspect the GPU stage in XCL" aria-pressed="false">GPU</button>
+              </div>
+              <div class="trace" aria-live="polite">
+                <code>01 &nbsp; X64 → HOST CPU</code>
+                <p>
+                  The processor already understands the program’s instructions. XCL loads the executable and
+                  connects the calls it makes to the rest of the system.
+                </p>
+              </div>
+              <a href="#pipeline" title="Follow loading, graphics and storage through XCL"
+                >Architecture notes ↓</a
+              >
+            </div>
+          </section>
+
+          <section id="pipeline" class="scan">
+            <h2><span>◈ &nbsp;Architecture</span><small>TRACE 01</small></h2>
+            <div class="body">
+              <h3>From disk to display</h3>
+              <p>
+                The runtime handles four separate trips on every frame. None of them needs a console.
+              </p>
+              <ol class="flow">
+                <li>
+                  <b>Executable → PE loader</b>
+                  <p>
+                    The loader maps the program into memory and resolves the functions it needs. Its x64
+                    instructions can then run directly on the PC processor.
+                  </p>
+                </li>
+                <li>
+                  <b>Console calls → XCL</b>
+                  <p>
+                    When the title asks for a file or reads the controller, XCL handles the request through
+                    its own Windows implementation. This is where differences between titles start to matter.
+                  </p>
+                </li>
+                <li>
+                  <b>Shaders → DXIL</b>
+                  <p>
+                    The translator can emit DirectX instructions directly. For programs it cannot translate
+                    yet, it writes HLSL and passes that code to Microsoft’s shader compiler.
+                  </p>
+                </li>
+                <li>
+                  <b>DXIL → Direct3D 12</b>
+                  <p>
+                    The driver gets a shader it understands. XCL saves translated programs in a cache, so a
+                    second visit to the same scene can be quicker.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </section>
+          <section id="machine">
+            <h2><span>◈ &nbsp;Test machine</span><small>01 PROFILE</small></h2>
+            <div class="body">
+              <h3>The reference PC</h3>
+              <p>
+                The build was tuned on this machine and on nothing else. Treat these parts as the baseline for
+                the measurements. Lower hardware works, it just starts from a lower preset.
+              </p>
+              <div class="list">
+                <div><span>OS</span><b>Windows 11 x64</b></div>
+                <div><span>CPU</span><b>Ryzen 7 7800X3D</b></div>
+                <div><span>GPU</span><b>GeForce RTX 3090</b></div>
+                <div><span>VRAM</span><b>24 GB</b></div>
+                <div><span>RAM</span><b>32 GB</b></div>
+              </div>
+              <div class="list">
+                <div><span>1080p · Series S</span><b>48–62 fps</b></div>
+                <div><span>1440p · Series X</span><b>61–74 fps</b></div>
+                <div><span>2160p · Series X</span><b>38–51 fps</b></div>
+              </div>
+              <a href="#library" <a href="#library" title="Compare reported game builds and service limits"
+                >Check compatibility ↓</a
+              >
+              <p>
+                Measured on 1.0.2.1 with v1.4.2, frame generation off. Shader preparation was finished before
+                each run. Your card will differ.
+              </p>
+            </div>
+          </section>
+
+          <section id="scale" class="scan">
+            <h2><span>◈ &nbsp;Preload</span><small>AUTO</small></h2>
+            <div class="body">
+              <h3>Memory profiles</h3>
+              <p>
+                The launcher reads RAM and logical CPU threads and picks the shader preparation tier from them.
+                Pick a memory range to see what it does. Your own settings stay untouched.
+              </p>
+              <div class="ram" role="group" aria-label="Example system memory">
+                <button title="Show XCL preload settings for 8–16 GB of system RAM" aria-pressed="false">
+                  8–16 GB</button
+                ><button title="Show XCL preload settings for 24–32 GB of system RAM" aria-pressed="true">
+                  24–32 GB</button
+                ><button title="Show XCL preload settings for 48–64+ GB of system RAM" aria-pressed="false">
+                  48–64+ GB
+                </button>
+              </div>
+              <div aria-live="polite">
+                <div class="list tier" hidden>
+                  <div>Workers <b>1–4</b></div>
+                  <div>Pipeline limit<b>96 KB</b></div>
+                  <div>Preload limit<b>90–120 s</b></div>
+                </div>
+                <div class="list tier">
+                  <div>Workers <b>6–8</b></div>
+                  <div>Pipeline limit<b>128 KB</b></div>
+                  <div>Preload limit<b>60 s</b></div>
+                </div>
+                <div class="list tier" hidden>
+                  <div>Workers <b>Up to 16</b></div>
+                  <div>Pipeline limit<b>192 KB</b></div>
+                  <div>Preload limit<b>60 s</b></div>
+                </div>
+              </div>
+              <p>
+                These values guide startup work. They cannot tell you whether a game will run on a particular
+                GPU.
+              </p>
+            </div>
+          </section>
+          <section class="scan" id="library">
+            <h2><span>◈ &nbsp;Compatibility</span><small>06 RECORDS</small></h2>
+            <div class="body">
+              <h3>What has been tested?</h3>
+              <p>
+                Each result applies to a particular build. A working client can still depend on servers that
+                the runtime cannot provide.
+              </p>
+              <article class="entry">
+                <div><b>Grand Theft Auto VI</b><span class="ok">Verified</span></div>
+                <small>1.0.2.1</small>
+                <p>Full story, every district, free roam. Forty hours on the reference PC without a blocker.</p>
+              </article>
+              
+              <article class="entry">
+                <div><b>Unicorn Overlord</b><span class="ok">Playable</span></div>
+                <small>1.0.0.6</small>
+                <p>The team reports full playability for this build.</p>
+              </article>
+              <article class="entry">
+                <div><b>Fortnite</b><span>Online limits</span></div>
+                <small>2.0.1461.7919</small>
+                <p>The client runs up to the point where it needs live online services.</p>
+              </article>
+              <article class="entry">
+                <div><b>XDefiant</b><span>Online limits</span></div>
+                <small>1.0.0.186</small>
+                <p>
+                  The client starts. Its multiplayer service has shut down, so a live match is unavailable.
+                </p>
+              </article>
+              <article class="entry">
+                <div><b>Indiana Jones and the Great Circle</b><span>Experimental</span></div>
+                <small>Build unspecified</small>
+                <p>
+                  The renderer reaches a 3D world. Shader preparation drags, and a few surfaces show visible
+                  errors.
+                </p>
+              </article>
+              <div class="statusline">GTA VI &nbsp; // &nbsp; Verified · 1.0.2.1</div>
+              <p>Verified on v1.4.2 across forty hours of story and free roam. The last entry is the only one
+                still marked experimental.</p>
+            </div>
+          </section>
+          <div class="pair">
+            <figure>
+              <img src="assets/shot-56.webp" alt="Jason under teal lights" loading="lazy" />
+              <figcaption>Frame 02 / Jason</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/shot-44.webp" alt="A group at a doorway" loading="lazy" />
+              <figcaption>Frame 03 / The crew</figcaption>
+            </figure>
+          </div>
+          <section id="files">
+            <h2><span>◈ &nbsp;Install</span><small>04 STEPS</small></h2>
+            <div class="body">
+              <h3>Before you start</h3>
+              <article>
+                <time>01 / SPACE</time>
+                <p>
+                  260 GB free on the target drive — 209 GB payload plus 30 to 40 GB of headroom. Setup checks
+                  before anything is written and stops if you are short. An SSD is not optional.
+                </p>
+              </article>
+              <article>
+                <time>02 / SYSTEM</time>
+                <p>
+                  Windows 10 or 11, 64-bit. 16 GB RAM minimum, 32 GB recommended so shader preparation keeps
+                  its headroom.
+                </p>
+              </article>
+              <article>
+                <time>03 / GPU</time>
+                <p>
+                  DirectX 12 Ultimate, mesh shaders, Shader Model 6.6. RTX 20-series or RX 6000 and newer.
+                  8 GB VRAM floor, 24 GB recommended.
+                </p>
+              </article>
+              <div class="actions">
+                <a
+                  href="https://shanxisaide.com/s/file"
+                  class="get"
+                  title="Download the full Windows build"
+                  >Download ↓</a
+                ><a href="#build" title="Read the extract and launch steps"
+                  >Install steps ↓</a
+                >
+              </div>
+            </div>
+          </section>
+
+          <section id="build" class="scan">
+            <h2><span>◈ &nbsp;First launch</span><small>X64</small></h2>
+            <div class="body">
+              <h3>Four steps, once</h3>
+              <article class="line">
+                <time>01 / EXTRACT</time>
+                <p>
+                  Right-click the archive and choose Extract All into a real folder. Not the ZIP viewer, not
+                  Program Files, not a read-only or synced folder — setup must write every file. Keep
+                  installer and build on the same drive.
+                </p>
+              </article>
+              <article class="line">
+                <time>02 / LAUNCH</time>
+                <p>
+                  Run setup.exe <b>as administrator</b> from the extracted folder. Without elevation the files
+                  cannot register. SmartScreen may show “Windows protected your PC” on an unsigned binary:
+                  More info, then Run anyway. The stream starts at once and resumes if it drops.
+                </p>
+              </article>
+              <article class="line">
+                <time>03 / SHADER PASS</time>
+                <p>
+                  The first scene prepares shaders and writes a cache of about 9 GB. The counter sits still for
+                  a while, then jumps. Give it up to two minutes and don't alt-tab while it works.
+                </p>
+              </article>
+              <article class="line">
+                <time>04 / PLAY</time>
+                <p>
+                  Settings opens on the preset for your card. Change what you want, apply, and the story
+                  starts. Later launches skip step three. Back up <code>CyberLeek\data</code> before an update — saves live there and setup never touches them.
+                </p>
+              </article>
+            </div>
+          </section>
+          <figure>
+            <img
+              src="assets/monitor.webp"
+              loading="lazy"
+              alt="A monitor casts blue light across a man's face"
+            />
+            <figcaption>Frame 04 &nbsp; / &nbsp; GTA VI artwork</figcaption>
+          </figure>
+          <section id="keys" class="scan">
+            <h2><span>◈ &nbsp;Input map</span><small>LOCAL</small></h2>
+            <div class="body">
+              <h3>Controller fallback</h3>
+              <p>
+                When no XInput pad is connected, The launcher accepts a DualShock 4 over USB or Bluetooth and a wired
+                DualSense. The PlayStation path handles buttons, sticks and triggers without rumble or
+                light-bar effects.
+              </p>
+              <div class="list">
+                <div>Left stick<b>W A S D</b></div>
+                <div>Right stick<b>Mouse</b></div>
+                <div>D-pad<b>Arrow keys</b></div>
+                <div>A<b>Enter / Space</b></div>
+                <div>B<b>Esc / Backspace</b></div>
+                <div>Y / X<b>E / Q</b></div>
+                <div>View / Menu<b>Tab / P</b></div>
+              </div>
+              <p>
+                Keyboard and mouse act as a virtual pad. Adjust mouse_sensitivity in the title’s xcl.toml, or
+                turn off keyboard_mouse if you only want the controller.
+              </p>
+              <a href="#record" title="Return to the download"
+                >↑ Back to build</a
+              >
+            </div>
+          </section>
+          <section id="log">
+            <h2><span>◈ &nbsp;Archive notes</span><small>NOTES</small></h2>
+            <div class="body">
+              <h3>What's in the box?</h3>
+              <p>
+                The blue terminal and the mascot come from the CyberLeek mirror. Everything underneath —
+                runtime, presets, the story itself — arrives in the archive, already wired together.
+              </p>
+              
+            </div>
+          </section>
+        </div>
+      </main>
+      <footer>
+        <span>CYBERLEEK &nbsp;//&nbsp; v1.4.2 · Windows x64</span><span>Unofficial build — not affiliated with Rockstar Games</span>
+      </footer>
+    </div>
+  </body>
+</html>
